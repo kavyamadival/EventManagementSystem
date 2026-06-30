@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+  <h2 onclick="goHome()" style="cursor:pointer;">EventSys</h2>
+
+  <div class="nav-right">
+    <button onclick="goHome()">Home</button>
+    <button onclick="showAbout()">About</button>
+
+    <div class="dropdown">
+      <button class="dropbtn" onclick="toggleMenu(event)">☰</button>
+      <div id="dropdownMenu" class="dropdown-content">
+        <a onclick="showPage('adminLogin')">Admin Login</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active center">
+  <div class="box">
+    <h2>Welcome to EventSys</h2>
+    <button onclick="showPage('login')">Login</button>
+    <button onclick="showPage('register')">Register</button>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="center">
+  <div class="box">
+    <h3>Login</h3>
+
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p>Not registered?
+      <a style="cursor:pointer;color:blue" onclick="showPage('register')">Create Account</a>
+    </p>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="center">
+  <div class="box">
+    <h3>Register</h3>
+
+    <input id="reg_username" placeholder="Username">
+    <input id="reg_password" type="password" placeholder="Password">
+
+    <button onclick="register()">Register</button>
+
+    <p>Already have an account?
+      <a style="cursor:pointer;color:blue" onclick="showPage('login')">Login</a>
+    </p>
+  </div>
+</section>
+
+<!-- EVENT BOOKING -->
+<section id="eventPage" class="center">
+  <div class="box">
+    <h3>Book Your Event</h3>
+
+    <input id="name" placeholder="Name">
+    <input id="email" placeholder="Email">
+    <input id="phone" placeholder="Phone">
+    <input id="event_name" placeholder="Event Name">
+    <input id="event_date" type="date">
+
+    <button onclick="saveEvent()">Submit Event</button>
+  </div>
+</section>
+
+<!-- AFTER EVENT SUBMIT -->
+<section id="postEventPage" class="center">
+  <div class="box">
+    <h3>Event Submitted Successfully 🎉</h3>
+
+    <button onclick="logout()">Logout</button>
+    <button onclick="goHome()">Back to Home</button>
+  </div>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" class="center">
+  <div class="box">
+    <h3>Admin Login</h3>
+    <input id="admin_user" placeholder="Username">
+    <input id="admin_pass" type="password" placeholder="Password">
+
+    <button onclick="adminLogin()">Login</button>
+  </div>
+</section>
+
+<!-- ADMIN DASH -->
+<section id="adminDash" class="center">
+  <div class="box">
+    <h3>Admin Dashboard</h3>
+    <button onclick="loadEvents()">User Events</button>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="adminEvents" class="center">
+  <div class="box">
+    <h3>All Events</h3>
+    <div id="eventList"></div>
+    <button onclick="showPage('adminDash')">Back</button>
+  </div>
+</section>
+
+<!-- ASSIGN -->
+<section id="assignPage" class="center">
+  <div class="box">
+    <h3>Assign Manager</h3>
+
+    <select id="managerList">
+      <option>Manager A</option>
+      <option>Manager B</option>
+      <option>Manager C</option>
+    </select>
+
+    <button onclick="assignManager()">Assign</button>
+    <button onclick="showPage('adminEvents')">Back</button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
